@@ -1,0 +1,28 @@
+# Render blueprint — provisions Postgres + Docker web service
+# Set CORS_ORIGINS from the dashboard after deploying the frontend
+
+databases:
+  - name: oms-db
+    plan: free
+    databaseName: oms
+    user: oms
+
+services:
+  - type: web
+    name: oms-server
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: oms-db
+          property: connectionString
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false

@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --bg: 11 13 16;
+  --fg: 255 255 255;
+  --surface-0: 11 13 16;
+  --surface-1: 16 19 23;
+  --surface-2: 22 26 32;
+  --surface-3: 29 34 42;
+
+  
+  --brand-active: 110 231 183;     /* brand-300 */
+  --brand-active-strong: 52 211 153; /* brand-400 */
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.2);
+  --shadow-soft: 0 12px 32px rgb(0 0 0 / 0.35);
+
+  --body-bg:
+    radial-gradient(ellipse at top, rgba(34, 197, 94, 0.08), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(130, 219, 247, 0.06), transparent 60%),
+    rgb(var(--bg));
+}
+
+html.light {
+  
+  --bg: 238 235 226;          
+  --fg: 24 28 35;             
+  --surface-0: 238 235 226;
+  --surface-1: 250 248 242;   
+  --surface-2: 232 229 219;   
+  --surface-3: 220 217 206;
+
+  
+  --brand-active: 21 128 61;       
+  --brand-active-strong: 22 101 52; 
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-soft: 0 8px 24px rgb(15 23 42 / 0.06);
+
+  --body-bg:
+    radial-gradient(ellipse at top, rgba(34, 197, 94, 0.06), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(76, 133, 72, 0.04), transparent 60%),
+    rgb(var(--bg));
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-feature-settings: "cv11", "ss01";
+    background: var(--body-bg);
+    
+    color: rgb(var(--fg));
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(34, 197, 94, 0.35);
+    color: #fff;
+  }
+
+ 
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgb(var(--fg) / 0.08);
+    border-radius: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg) / 0.18);
+  }
+}
