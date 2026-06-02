@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { useDashboard } from "@/hooks/useDashboard";
+import { useColdStartHint } from "@/hooks/useColdStartHint";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
@@ -124,11 +125,19 @@ function StatGridSkeleton() {
 
 export function DashboardPage() {
   const { data, isLoading, isError, error, refetch } = useDashboard();
+  const isWarmingUp = useColdStartHint(isLoading);
 
   if (isLoading) {
     return (
       <div className="space-y-6">
         <PageHeader title="Dashboard" subtitle="A quick read on inventory and sales." />
+        {isWarmingUp && (
+          <div className="rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3 text-sm text-foreground/70">
+            <span className="font-medium text-brand-active">Waking up the server…</span>{" "}
+            The backend is hosted on a free tier that sleeps after a few minutes of inactivity.
+            First load can take 30–60 seconds.
+          </div>
+        )}
         <Skeleton className="h-48 w-full rounded-2xl" />
         <StatGridSkeleton />
       </div>
