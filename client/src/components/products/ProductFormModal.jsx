@@ -101,9 +101,15 @@ export function ProductFormModal({ open, onClose, onSubmit, initial, submitting 
       description={isEdit ? "Update the catalogue entry." : "Add an item to your catalogue."}
       size="xl"
     >
-      <form onSubmit={submit} className="space-y-4 mt-2">
-        <div className="flex items-start gap-4">
-          <ProductThumb src={watchedImage || null} name={watchedName} size="lg" />
+      <form onSubmit={submit} className="space-y-3 sm:space-y-4 mt-2">
+        <div className="flex items-start gap-3 sm:gap-4">
+          {/* md thumb on phones, lg from sm+ — gives the URL input breathing room. */}
+          <div className="hidden sm:block">
+            <ProductThumb src={watchedImage || null} name={watchedName} size="lg" />
+          </div>
+          <div className="sm:hidden">
+            <ProductThumb src={watchedImage || null} name={watchedName} size="md" />
+          </div>
           <div className="flex-1 min-w-0">
             <Field label="Image URL" htmlFor="image_url" error={errors.image_url?.message} hint="Optional. A square 400×400 image works best.">
               <Input id="image_url" autoComplete="off" placeholder="https://…" {...register("image_url")} error={!!errors.image_url} />
