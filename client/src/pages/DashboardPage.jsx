@@ -132,10 +132,8 @@ export function DashboardPage() {
       <div className="space-y-6">
         <PageHeader title="Dashboard" subtitle="A quick read on inventory and sales." />
         {isWarmingUp && (
-          <div className="rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3 text-sm text-foreground/70">
-            <span className="font-medium text-brand-active">Waking up the server…</span>{" "}
-            The backend is hosted on a free tier that sleeps after a few minutes of inactivity.
-            First load can take 30–60 seconds.
+          <div className="rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3 text-sm font-medium text-brand-active">
+            Waking up the server…
           </div>
         )}
         <Skeleton className="h-48 w-full rounded-2xl" />
