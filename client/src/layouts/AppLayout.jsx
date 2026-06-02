@@ -198,51 +198,46 @@ export function AppLayout() {
         </div>
       </motion.aside>
 
-      
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.05 } }}
-            className="md:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
+      {/* Mobile drawer. NO AnimatePresence/exit animation here: on iOS Safari
+          a backdrop kept around for even ~50ms post-close can absorb the
+          user's first tap on the new page. Unmounting straight away is the
+          only way to guarantee that can't happen. The slide-in is a CSS
+          transition on the aside instead. */}
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm animate-[fadeIn_120ms_ease-out]"
+          onClick={() => setMobileOpen(false)}
+        >
+          <aside
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-y-0 left-0 w-64 bg-surface-2 border-r border-foreground/[0.06] flex flex-col animate-[slideInLeft_220ms_cubic-bezier(0.22,1,0.36,1)]"
           >
-            <motion.aside
-              initial={{ x: -260 }}
-              animate={{ x: 0 }}
-              exit={{ x: -260, transition: { duration: 0.12 } }}
-              transition={{ type: "tween", duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="absolute inset-y-0 left-0 w-64 bg-surface-2 border-r border-foreground/[0.06] flex flex-col"
-            >
-              <div className="px-3 py-5 flex items-center justify-between">
-                <Brand collapsed={false} />
-                <button
-                  className="p-1.5 text-foreground/45 hover:text-foreground"
+            <div className="px-3 py-5 flex items-center justify-between">
+              <Brand collapsed={false} />
+              <button
+                className="p-1.5 text-foreground/45 hover:text-foreground"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex-1 px-3 space-y-1">
+              {NAV.map((item) => (
+                <SidebarItem
+                  key={item.to}
+                  collapsed={false}
+                  {...item}
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close menu"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <nav className="flex-1 px-3 space-y-1">
-                {NAV.map((item) => (
-                  <SidebarItem
-                    key={item.to}
-                    collapsed={false}
-                    {...item}
-                    onClick={() => setMobileOpen(false)}
-                  />
-                ))}
-              </nav>
-              <div className="p-3 border-t border-foreground/[0.06]">
-                <ThemeToggle collapsed={false} />
-              </div>
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                />
+              ))}
+            </nav>
+            <div className="p-3 border-t border-foreground/[0.06]">
+              <ThemeToggle collapsed={false} />
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* Main column */}
       <div className="flex-1 flex flex-col min-w-0">

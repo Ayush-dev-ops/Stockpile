@@ -53,6 +53,13 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-3px)" },
         },
+        // Used by the mobile drawer — entrance only; we let the drawer
+        // unmount immediately on close so no exit keyframe is needed.
+        fadeIn: { from: { opacity: "0" }, to: { opacity: "1" } },
+        slideInLeft: {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(0)" },
+        },
       },
       animation: {
         shimmer: "shimmer 1.6s infinite",
