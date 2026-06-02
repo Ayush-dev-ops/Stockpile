@@ -57,10 +57,13 @@ html.light {
   body {
     font-feature-settings: "cv11", "ss01";
     background: var(--body-bg);
-    
     color: rgb(var(--fg));
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
+    /* manipulation kills iOS Safari's 300ms double-tap-to-zoom delay, which
+       also tends to "eat" the first tap on a freshly-rendered element after
+       a navigation. With this set, every tap is dispatched immediately. */
+    touch-action: manipulation;
   }
 
   ::selection {
